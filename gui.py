@@ -25,7 +25,7 @@ def main():
     style.configure('Horizontal.TProgressbar', troughcolor=CARD, background=ACCENT)
 
     # Pie de página independiente, anclado a la esquina inferior derecha.
-    footer = tk.Label(root, text='Hecho por Ing. Giovanni Ospina Osorio',
+    footer = tk.Label(root, text='Elaborado por Ing. Giovanni Ospina Osorio',
                       bg=BG, fg=ACCENT, font=('Segoe UI', 9, 'italic'), anchor='e')
     footer.pack(side='bottom', fill='x', padx=22, pady=(0, 9))
 
