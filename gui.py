@@ -23,6 +23,12 @@ def main():
     style.configure('TButton', padding=8, font=('Segoe UI', 10))
     style.configure('TCheckbutton', background=BG, foreground=FG)
     style.configure('Horizontal.TProgressbar', troughcolor=CARD, background=ACCENT)
+
+    # Pie de página independiente, anclado a la esquina inferior derecha.
+    footer = tk.Label(root, text='Hecho por Ing. Giovanni Ospina Osorio',
+                      bg=BG, fg=ACCENT, font=('Segoe UI', 9, 'italic'), anchor='e')
+    footer.pack(side='bottom', fill='x', padx=22, pady=(0, 9))
+
     frame = ttk.Frame(root, padding=22)
     frame.pack(fill='both', expand=True)
     ttk.Label(frame, text='🔐 Password Security Toolkit 2.0', font=('Segoe UI', 19, 'bold'), foreground=ACCENT).pack(anchor='w')
