@@ -1,0 +1,33 @@
+name: Construir ejecutable Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Obtener codigo
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Instalar herramientas
+        run: python -m pip install pytest pyinstaller
+      - name: Ejecutar pruebas
+        run: python -m pytest -q
+      - name: Construir EXE
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name PasswordSecurityToolkit gui.py
+      - name: Publicar artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PasswordSecurityToolkit-Windows
+          path: dist/PasswordSecurityToolkit.exe
+          if-no-files-found: error
