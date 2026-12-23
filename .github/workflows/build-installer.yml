@@ -1,0 +1,39 @@
+name: Crear instalador Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Instalar dependencias de compilacion
+        run: python -m pip install pytest pyinstaller
+      - name: Ejecutar pruebas
+        run: python -m pytest -q
+      - name: Crear ejecutable
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name PasswordSecurityToolkit gui.py
+      - name: Instalar Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Compilar instalador
+        shell: pwsh
+        run: |
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) { throw "No se encontro ISCC.exe en $iscc" }
+          & $iscc 'installer\PasswordSecurityToolkit.iss'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Guardar instalador descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PasswordSecurityToolkit-Installer-v2.0.0
+          path: installer-output/PasswordSecurityToolkit-Setup-v2.0.0.exe
+          if-no-files-found: error
