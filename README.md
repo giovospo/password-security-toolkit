@@ -2,6 +2,8 @@
 
 Aplicación educativa de escritorio para evaluar criterios de contraseñas, detectar algunos patrones débiles y generar contraseñas aleatorias de forma local. Desarrollada en Python con Tkinter.
 
+**Elaborado por Ing. Giovanni Ospina Osorio**
+
 ## Funcionalidades
 
 - Interfaz oscura azul y verde con indicador de puntuación y barra de progreso.
@@ -68,6 +70,7 @@ Este flujo crea un **artefacto de Actions**, no publica automáticamente una ver
 
 No introduzcas contraseñas reales durante demostraciones. La aplicación no envía contraseñas a Internet ni las guarda en archivos. El portapapeles puede ser leído por otras aplicaciones y su limpieza automática solo funciona mientras esta ventana siga abierta. Los patrones detectados no constituyen un análisis exhaustivo. Utiliza contraseñas únicas y un gestor de contraseñas.
 
-## Autor
+## Autoría
 
-Giovanni Ospina Osorio
+**Elaborado por Ing. Giovanni Ospina Osorio**  
+GitHub: [@giovospo](https://<scrubbed-url-domain>/giovospo)
